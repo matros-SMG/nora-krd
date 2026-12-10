@@ -1,0 +1,35 @@
+/* Узкая верхняя плашка */
+.bar, .v-page .bar { padding-top: 6px; padding-bottom: 6px; gap: var(--v-3, 12px); }
+.bar__mark, .bar__tel { min-height: 34px; }
+.bar .v-btn, .v-page .bar .v-btn { min-height: 38px; padding-top: 0; padding-bottom: 0; font-size: .95rem; }
+/* Листание и увеличение фото в веере */
+.fan__card { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.fan__card:focus-visible { outline: 2px solid var(--v-accent, #2f6b4d); outline-offset: 3px; }
+.fan__card--1, .fan__card--3 { cursor: pointer; }
+.fan__card--2, .fan__card--wrap { cursor: zoom-in; }
+/* Заголовок первого экрана помельче: целиком читается и не уходит под верхнюю плашку */
+.hero__copy .v-display { font-size: clamp(1.7rem, .95rem + 1.9vw, 2.55rem); line-height: 1.12; max-width: 24ch; }
+@media (max-height: 760px) and (min-width: 861px) { .hero__copy .v-display { font-size: clamp(1.6rem, .9rem + 1.6vw, 2.2rem); } }
+@media (max-width: 860px) { .hero__copy .v-display { font-size: clamp(1.55rem, 1.1rem + 2.2vw, 2.1rem); } }
+/* Низкие экраны: опускаем блок текста и сжимаем промежутки, чтобы заголовок не лез под верхнюю плашку */
+@media (max-height: 780px) {
+  .hero__copy { bottom: clamp(1.5rem, 5vh, 3.5rem); }
+  .hero__label { margin-bottom: var(--v-2, 8px); }
+  .hero__copy .v-lede { margin-top: var(--v-3, 12px); }
+  .hero__rate { margin-top: var(--v-2, 8px); min-height: 36px; }
+  .hero__cta { margin-top: var(--v-4, 16px); }
+}
+@media (max-height: 600px) {
+  .hero__copy .v-display { font-size: clamp(1.4rem, .8rem + 1.3vw, 1.9rem); }
+  .hero__copy .v-lede { font-size: .95rem; }
+}
+/* Готовое фото выходит быстрее и сразу непрозрачное: сквозь него не просвечивают боковые */
+.fan__card { --w: clamp(0, calc((var(--v-p, 0) - .58) / .1), 1); }
+/* Телефон: веер дугой, среднее фото сверху по центру, боковые выглядывают симметрично */
+@media (max-width: 860px) {
+  .fan { justify-self: center; }
+  .fan__card { width: 42%; left: 29%; }
+  .fan__card--1 { --a1: -7deg; --tx: -34%; z-index: 1; }
+  .fan__card--2 { z-index: 2; }
+  .fan__card--3 { --a1: 7deg; --tx: 34%; z-index: 1; }
+}
